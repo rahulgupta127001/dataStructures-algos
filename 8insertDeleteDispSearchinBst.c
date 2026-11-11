@@ -38,6 +38,16 @@ void insert(struct node * root,int key){
         prev->right=new;
     }
 }
+struct node *largestinsubtree(struct node *root) {
+
+    root = root->left;
+
+    while (root->right != NULL) {
+        root = root->right;
+    }
+
+    return root;
+}
 struct node *deleteNode(struct node *root, int value){
     struct node *iPre;
     if (root == NULL){
@@ -53,7 +63,7 @@ struct node *deleteNode(struct node *root, int value){
         deleteNode(root->right,value);
     }
     else{
-        iPre = inorder(root);
+        iPre = largestinsubtree(root);
         root->data = iPre->data;
         deleteNode(root->left, iPre->data);
     }
