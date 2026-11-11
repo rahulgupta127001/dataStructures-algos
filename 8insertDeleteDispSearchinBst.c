@@ -38,6 +38,26 @@ void insert(struct node * root,int key){
         prev->right=new;
     }
 }
+struct node *deleteNode(struct node *root, int value){
+    struct node *iPre;
+    if (root == NULL){
+        return NULL;
+    }
+    if (root->left==NULL && root->right==NULL){
+        free(root);
+    }
+    if (value < root->data){
+        deleteNode(root->left,value);
+    }
+    else if (value > root->data){
+        deleteNode(root->right,value);
+    }
+    else{
+        iPre = inorder(root);
+        root->data = iPre->data;
+        deleteNode(root->left, iPre->data);
+    }
+}
 
 void disp(struct node* root){
     if(root!=NULL){
