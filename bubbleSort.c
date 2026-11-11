@@ -1,5 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
+//time complexity is o(n2)
+//space complexity is o(1) apart from the space needed
 int main(){
     int arr[]={11,17,23,1,5,4};
     int n=sizeof(arr)/sizeof(int);
