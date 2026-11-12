@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 int main() {
-    int a[5]={5, 3, 4, 1, 2};
+    int a[5]={5,3,4,1,2};
     int i,j,key;
 
     for(i=1;i<5;i++){
