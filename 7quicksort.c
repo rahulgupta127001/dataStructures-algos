@@ -4,18 +4,12 @@
 void quicksort(int a[], int low, int high)
 {
     int pivot, i, j, temp;
-
-    // Base condition
     if (low < high)
     {
-        // Select first element as pivot
-        pivot = a[low];
 
-        // Two pointers
+        pivot = a[low];
         i = low + 1;
         j = high;
-
-        // Partitioning
         while (i <= j)
         {
             while (i <= high && a[i] <= pivot)
@@ -31,13 +25,9 @@ void quicksort(int a[], int low, int high)
                 a[j] = temp;
             }
         }
-
-        // Place pivot in correct position
         temp = a[low];
         a[low] = a[j];
         a[j] = temp;
-
-        // Recursive calls
         quicksort(a, low, j - 1);
         quicksort(a, j + 1, high);
     }
